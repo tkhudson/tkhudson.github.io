@@ -1,492 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tyler Hudson | Cloud & AI Engineer</title>
-  <meta name="description" content="Cloud Engineer | DevOps | AI enthusiast — Building infrastructure as code and intelligent tools"/>
-  
-  <!-- Open Graph / Social sharing -->
-  <meta property="og:title" content="Tyler Hudson - Cloud & AI Portfolio"/>
-  <meta property="og:description" content="Infrastructure as Code, Azure, Terraform, Private RAG, AI Chatbots"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://tkhudson.github.io/"/> <!-- ← change to your actual URL -->
-  
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-    
-    :root {
-      --bg: #0a0a0a;
-      --text: #e0e0e0;
-      --accent: #00ff00;
-      --secondary: #008f11;
-      --card: #111111;
-      --border: #222222;
-      --shadow: #00ff0020;
-    }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 2rem 1rem;
-    }
-    
-    @keyframes subtleGlow {
-      0%, 100% { text-shadow: 0 0 8px var(--accent); }
-      50% { text-shadow: 0 0 12px var(--accent), 0 0 16px var(--accent); }
-    }
-    
-    @keyframes fadeSlide {
-      from { 
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to { 
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-      padding: 3rem;
-      background: rgba(17, 17, 17, 0.95);
-      border-radius: 8px;
-    }
-    
-    header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-    
-    h1 {
-      font-size: 3.5rem;
-      margin-bottom: 0.5rem;
-      color: var(--accent);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      transition: all 0.3s ease;
-    }
-    
-    h1:hover {
-      animation: subtleGlow 1.5s ease-in-out;
-    }
-    
-    .tagline {
-      font-size: 1.4rem;
-      color: var(--secondary);
-      margin-bottom: 1.5rem;
-      font-weight: 500;
-    }
-    
-    section {
-      margin-bottom: 4rem;
-    }
-    
-    h2 {
-      color: var(--accent);
-      font-size: 2rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.5rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-    
-    h2:hover {
-      text-shadow: 0 0 10px var(--accent);
-    }
-    
-    .project {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.3s ease;
-      position: relative;
-    }
-    
-    .project:hover {
-      transform: translateY(-4px);
-      box-shadow: 
-        0 8px 25px rgba(0, 0, 0, 0.4),
-        0 0 0 1px var(--accent);
-      border-color: var(--accent);
-    }
-    
-    .project:hover::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      animation: scan 1.5s linear;
-    }
-    
-    @keyframes scan {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-    
-    .project h3 {
-      margin: 0 0 0.8rem;
-      font-size: 1.5rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    
-    .project p {
-      color: var(--text);
-      margin-bottom: 1rem;
-      opacity: 0.9;
-    }
-    
-    .project p strong {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.2rem;
-    }
-    
-    .badge {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 0.4rem 1rem;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      font-family: 'Fira Code', monospace;
-      transition: all 0.3s ease;
-    }
-    
-    .badge:hover {
-      background: var(--accent);
-      color: var(--bg);
-      border-color: var(--accent);
-      box-shadow: 0 0 15px var(--shadow);
-      transform: translateY(-2px);
-    }
-    
-    .repo-link {
-      display: inline-block;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      font-family: 'Fira Code', monospace;
-      border: 1px solid transparent;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-    }
-    
-    .repo-link::before {
-      content: '> ';
-      color: var(--secondary);
-    }
-    
-    .repo-link:hover {
-      color: var(--bg);
-      background: var(--accent);
-      border-color: var(--accent);
-      text-decoration: none;
-      box-shadow: 0 4px 12px var(--shadow);
-    }
-    
-    footer {
-      background: rgba(17, 17, 17, 0.9);
-      border-top: 1px solid var(--border);
-      margin-top: 4rem;
-      padding: 3rem 0 2rem;
-      text-align: center;
-    }
-    
-    .footer-content {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-    
-    .footer-text {
-      color: var(--text);
-      margin-bottom: 1.5rem;
-      font-size: 1.1rem;
-    }
-    
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-    
-    .footer-links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      padding: 0.7rem 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .footer-links a:hover {
-      background: var(--accent);
-      color: var(--bg);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    
-    .footer-bottom {
-      color: var(--secondary);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-    }
-    
-    @media (max-width: 600px) {
-      h1 { 
-        font-size: 2.8rem; 
-        letter-spacing: 1px;
-      }
-      h2 { font-size: 1.8rem; }
-      .project { padding: 1.5rem; }
-      .container { 
-        padding: 2rem; 
-        margin: 1rem;
-      }
-      .footer-links {
-        gap: 1rem;
-      }
-      .footer-links a {
-        padding: 0.5rem 1rem;
-        font-size: 0.9rem;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyler Hudson — Field journal</title>
+  <meta name="description" content="Tyler Hudson is a cloud engineer, husband, and dad of 3 who builds at night. Grounded ways to use AI, run on hardware regular people own.">
+  <meta name="author" content="Tyler Hudson">
+  <link rel="canonical" href="https://tkhudson.github.io/">
+  <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1F1B16" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tyler Hudson — Field journal">
+  <meta property="og:description" content="Cloud engineer, husband, and dad of 3. Grounded ways to use AI, run on hardware regular people own.">
+  <meta property="og:url" content="https://tkhudson.github.io/">
+  <meta property="og:image" content="https://tkhudson.github.io/images/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tyler Hudson — Field journal">
+  <meta name="twitter:description" content="Cloud engineer, husband, and dad of 3. Grounded ways to use AI, run on hardware regular people own.">
+  <meta name="twitter:image" content="https://tkhudson.github.io/images/og.png">
+
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/eb-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topbar">
+      <p class="compass">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M16 4.5 L18.2 16 L16 27.5 L13.8 16 Z" fill="currentColor"/>
+          <path d="M4.5 16 L16 13.8 L27.5 16 L16 18.2 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        Field journal
+      </p>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark</button>
+    </div>
 
-  <div class="container">
-    
-    <header>
+    <header class="hero">
+      <img class="lantern" src="images/emblem-lantern.png" alt="" width="265" height="276">
+      <div class="avatar-wrap">
+        <img src="images/avatar.jpg" alt="Tyler Hudson" width="400" height="400">
+      </div>
       <h1>Tyler Hudson</h1>
-      <p class="tagline">Cloud Engineer • DevOps • AI Enthusiast</p>
-      <p>Focused on infrastructure as code, Azure, automation, and intelligent tools</p>
+      <p class="aka">Ty Hudson on X</p>
+      <p class="tagline">Grounded ways to use AI, run on hardware regular people own.</p>
     </header>
 
-    <section>
-      <h2>Certifications</h2>
-      
-      <div class="project">
-        <h3>CompTIA Security+</h3>
-        <p>2025 | Cert Number: COMP001022568724</p>
-        <div class="skills">
-          <span class="badge">Security</span>
-          <span class="badge">Risk Assessment</span>
-          <span class="badge">Compliance</span>
-        </div>
-      </div>
-      
-      <div class="project">
-        <h3>AZ-900: Microsoft Azure Fundamentals</h3>
-        <p>2024 | Cert Number: 6CADL4-5730A2</p>
-        <div class="skills">
-          <span class="badge">Azure</span>
-          <span class="badge">Cloud Computing</span>
-          <span class="badge">Microsoft</span>
-        </div>
-      </div>
-    </section>
+    <main id="main">
+      <section class="intro" aria-labelledby="intro-heading">
+        <h2 id="intro-heading" class="visually-hidden">Introduction</h2>
+        <p class="dropcap">I'm a cloud engineer, husband, and dad of 3 who builds at night. I focus on grounded ways to use AI: what actually works, run on hardware regular people own.</p>
+      </section>
 
-    <section>
-      <h2>Professional Experience</h2>
-      
-      <div class="project">
-        <h3>Solutions Engineer | Hudson IT Consulting, LLC</h3>
-        <p><strong>San Antonio, TX | 2019 – Present</strong></p>
-        <p>• Designed secure IT solutions for 8+ clients using Ubiquiti UDM, Switches, and APs, focusing on network architecture and cloud integration with Azure and AWS</p>
-        <p>• Built frontend interfaces with Vue.js, JavaScript, HTML5, and CSS, connecting to APIs for seamless user experiences</p>
-        <p>• Managed projects with JIRA and Confluence in Agile workflows, utilizing Git for version control</p>
-        <p>• Performed risk assessments and drafted security policies, reducing vulnerabilities by NIST and HIPAA standards</p>
-        <div class="skills">
-          <span class="badge">Azure</span>
-          <span class="badge">AWS</span>
-          <span class="badge">Ubiquiti</span>
-          <span class="badge">Vue.js</span>
-          <span class="badge">JIRA</span>
-        </div>
-      </div>
-      
-      <div class="project">
-        <h3>Network Administrator | Global Evangelism, Inc.</h3>
-        <p><strong>San Antonio, TX | August 2023 - Present</strong></p>
-        <p>• Manages a Windows-based network for 3,000+ users, integrating Microsoft 365 cloud services with Cisco ISE and Cisco Umbrella</p>
-        <p>• Implements automated patching and backup strategies using Cisco Firewalls and Cisco IOS, reducing downtime by 25%</p>
-        <p>• Monitored and investigated security threats using Cisco XDR, coordinating incident responses</p>
-        <div class="skills">
-          <span class="badge">Microsoft 365</span>
-          <span class="badge">Cisco</span>
-          <span class="badge">Active Directory</span>
-          <span class="badge">NIST SP 800-53</span>
-        </div>
-      </div>
-      
-      <div class="project">
-        <h3>Site Reliability Engineer | Microsoft</h3>
-        <p><strong>Redmond, WA | August 2022 – May 2023</strong></p>
-        <p>• Developed and maintained CI/CD pipelines using Azure DevOps, Jenkins, and Git</p>
-        <p>• Implemented Infrastructure as Code (IaC) using Terraform, reducing provisioning time by 50%</p>
-        <p>• Utilized Zenoss and Azure Monitor achieving 99.9% uptime by proactively identifying and mitigating risks</p>
-        <p>• Supported containerized applications using Docker, optimizing deployment processes within Azure cloud infrastructure</p>
-        <div class="skills">
-          <span class="badge">Azure DevOps</span>
-          <span class="badge">Terraform</span>
-          <span class="badge">Docker</span>
-          <span class="badge">Jenkins</span>
-          <span class="badge">FedRAMP</span>
-        </div>
-      </div>
-    </section>
+      <svg class="rule" viewBox="0 0 640 18" aria-hidden="true" focusable="false">
+        <path d="M8 10 C 80 4, 140 15, 210 9 S 340 4, 420 11 S 540 6, 632 10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="320" cy="9" r="2.1" fill="currentColor"/>
+      </svg>
 
-    <section>
-      <h2>Core Skills</h2>
-      
-      <div class="project">
-        <div class="skills">
-          <span class="badge">Azure</span>
-          <span class="badge">AWS</span>
-          <span class="badge">Terraform</span>
-          <span class="badge">Docker</span>
-          <span class="badge">Kubernetes</span>
-          <span class="badge">Python</span>
-          <span class="badge">PowerShell</span>
-          <span class="badge">Bash</span>
-          <span class="badge">CI/CD</span>
-          <span class="badge">Azure DevOps</span>
-          <span class="badge">Jenkins</span>
-          <span class="badge">Git</span>
-          <span class="badge">JIRA</span>
-          <span class="badge">Confluence</span>
-          <span class="badge">Microsoft 365</span>
-          <span class="badge">Active Directory</span>
-          <span class="badge">Cisco</span>
-          <span class="badge">Ubiquiti</span>
-          <span class="badge">Vue.js</span>
-          <span class="badge">JavaScript</span>
-          <span class="badge">HTML5</span>
-          <span class="badge">CSS</span>
-          <span class="badge">Security+</span>
-          <span class="badge">NIST</span>
-          <span class="badge">HIPAA</span>
-          <span class="badge">FedRAMP</span>
-        </div>
-      </div>
-    </section>
+      <section aria-labelledby="links-heading">
+        <h2 id="links-heading">Links</h2>
+        <p class="section-kicker">Find me elsewhere</p>
+        <nav class="links" aria-label="Primary links">
+          <a class="ink-btn" href="https://x.com/tkhudson" target="_blank" rel="noopener noreferrer">X <span class="hint">@tkhudson</span></a>
+          <a class="ink-btn" href="https://www.youtube.com/@tkhudson" target="_blank" rel="noopener noreferrer">YouTube <span class="hint">@tkhudson</span></a>
+          <a class="ink-btn" href="https://www.linkedin.com/in/tyler-k-hudson/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="hint">tyler-k-hudson</span></a>
+          <a class="ink-btn" href="https://github.com/tkhudson" target="_blank" rel="noopener noreferrer">GitHub <span class="hint">tkhudson</span></a>
+          <a class="ink-btn" href="https://www.youtube.com/@persevus" target="_blank" rel="noopener noreferrer">Persevus, gaming on YouTube <span class="hint">@persevus</span></a>
+          <a class="ink-btn" href="https://www.youtube.com/@serviamJesus" target="_blank" rel="noopener noreferrer">Serviam, Podcast and Fellowship <span class="hint">YouTube</span></a>
+          <a class="ink-btn" href="https://www.youtube.com/@ForgedInChrist" target="_blank" rel="noopener noreferrer">Forged In Christ <span class="hint">YouTube</span></a>
+          <a class="ink-btn" href="https://rumble.com/c/Persevus" target="_blank" rel="noopener noreferrer">Persevus on Rumble <span class="hint">Rumble</span></a>
+          <a class="ink-btn" href="https://buymeacoffee.com/tkhudson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee <span class="hint">tkhudson</span></a>
+        </nav>
+      </section>
 
-    <section>
-      <h2>Featured Projects</h2>
-      <p style="color: var(--secondary); margin-bottom: 2rem; font-style: italic;">Here are some of my favorite projects:</p>
-      
-      <h3 style="color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem; margin-top: 2rem;">Network / Azure / Infrastructure as Code</h3>
-      
-      <div class="project">
-        <h3>Custom Bash Scripts → Full Terraform Deployment in Azure</h3>
-        <p>Modernizing legacy bash automation into clean, scalable, production-ready Terraform IaC on Microsoft Azure</p>
-        
-        <div class="skills">
-          <span class="badge">Azure</span>
-          <span class="badge">Terraform</span>
-          <span class="badge">Bash</span>
-          <span class="badge">IaC</span>
-        </div>
-        
-        <a href="https://github.com/tkhudson/Bash-to-Terraform-Deployment" class="repo-link" target="_blank" rel="noopener noreferrer">→ View Repository</a>
-      </div>
-    </section>
+      <svg class="rule" viewBox="0 0 640 18" aria-hidden="true" focusable="false">
+        <path d="M8 10 C 80 4, 140 15, 210 9 S 340 4, 420 11 S 540 6, 632 10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="320" cy="9" r="2.1" fill="currentColor"/>
+      </svg>
 
-      <h3 style="color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem; margin-top: 2rem;">AI Integrated Projects</h3>
-      
-      <div class="project">
-        <h3>Private RAG Knowledge Base Chatbot</h3>
-        <p>Secure, fully private document Q&A assistant powered by Retrieval-Augmented Generation</p>
-        <div class="skills">
-          <span class="badge">Python</span>
-          <span class="badge">RAG</span>
-          <span class="badge">LLMs</span>
-          <span class="badge">Vector DB</span>
-        </div>
-        <a href="https://github.com/tkhudson/hudson-rag-bot" class="repo-link" target="_blank" rel="noopener noreferrer">→ View Repository</a>
-      </div>
+      <section aria-labelledby="building-heading">
+        <h2 id="building-heading">What I'm building</h2>
+        <p class="section-kicker">Chapters from the workbench</p>
 
-      <div class="project">
-        <h3>AI-Powered Customer Support Chatbot</h3>
-        <p>Intelligent, context-aware support agent with natural, human-like conversation flow</p>
-        <div class="skills">
-          <span class="badge">Python</span>
-          <span class="badge">Conversational AI</span>
-          <span class="badge">Prompt Engineering</span>
-        </div>
-        <a href="https://github.com/tkhudson/AI-Powered-Customer-Support-Chatbot" class="repo-link" target="_blank" rel="noopener noreferrer">→ View Repository</a>
-      </div>
+        <article class="chapter" id="oldspeak">
+          <div class="chapter-head">
+            <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L19 12 L28 12 L21 18 L24 28 L16 22 L8 28 L11 18 L4 12 L13 12 Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            <h3>I. Oldspeak</h3>
+          </div>
+          <figure class="plate modest">
+            <img src="images/plates/oldspeak.png" alt="Pen-and-ink plate of a figure on a stone jetty holding a lantern toward a boat, with a lighthouse on the cliff." width="482" height="700">
+            <figcaption>Plate I. Oldspeak study, from the home-trained ink model.</figcaption>
+          </figure>
+          <p class="spec">RTX 4070 Super · 12 GB · about 94 minutes · no cloud</p>
+          <p>I trained a custom ink-illustration style model on my own RTX 4070 Super in about 94 minutes, no cloud required, and <a href="https://x.com/tkhudson/status/2138106691103166955" target="_blank" rel="noopener noreferrer">documented the whole process on X</a>.</p>
+          <p class="footnote">Oldspeak is the writing app I'm building. The pen-and-ink style model was trained on my home PC to give it hand-drawn-looking art.</p>
+          <div class="pair">
+            <figure class="plate modest">
+              <img src="images/plates/oldspeak-stairs.png" alt="Pen-and-ink plate of a figure climbing a spiral stair inside a lighthouse, carrying a lantern." width="418" height="695">
+              <figcaption>Plate II. Stairs.</figcaption>
+            </figure>
+            <figure class="plate modest">
+              <img src="images/plates/letter-vignette.png" alt="Pen-and-ink vignette of a person seated on wooden steps, reading a letter beside a lantern." width="493" height="573">
+              <figcaption>Plate III. Letter vignette.</figcaption>
+            </figure>
+          </div>
+        </article>
 
-      <div class="project">
-        <h3>AI Note Companion for Obsidian</h3>
-        <p>Smart note enhancement, summarization, auto-linking & insights directly inside Obsidian</p>
-        <div class="skills">
-          <span class="badge">Python</span>
-          <span class="badge">Local LLMs</span>
-          <span class="badge">Obsidian API</span>
-          <span class="badge">Note Automation</span>
-        </div>
-        <a href="https://github.com/tkhudson/AI-Note-Companion-Obsidian" class="repo-link" target="_blank" rel="noopener noreferrer">→ View Repository</a>
-      </div>
-    </section>
+        <article class="chapter" id="voice-pod">
+          <div class="chapter-head">
+            <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="5" width="14" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="15" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            <h3>II. Offline voice pod <span class="status">in progress</span></h3>
+          </div>
+          <figure class="plate">
+            <img src="images/plates/voice-pod.png" alt="Placeholder ink emblem of a pocket voice recorder, waiting for an Oldspeak plate." width="720" height="540">
+            <figcaption>Plate IV. Placeholder, waiting for an Oldspeak drawing.</figcaption>
+          </figure>
+          <p>A 3D-printed, ESP32-powered voice recorder that you can wear as a watch, necklace, or clip. It records with one button, fully offline, then transcribes and labels speakers on my home PC using local AI. Habit logging (water, workouts, habits) runs as a custom app on my Amazfit T-Rex 2.</p>
+        </article>
 
+        <article class="chapter" id="local-ai">
+          <div class="chapter-head">
+            <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="16" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            <h3>III. Local AI on a 12 GB GPU</h3>
+          </div>
+          <figure class="plate">
+            <img src="images/plates/local-ai.png" alt="Placeholder ink emblem of a graphics card, waiting for an Oldspeak plate." width="720" height="540">
+            <figcaption>Plate V. Placeholder, waiting for an Oldspeak drawing.</figcaption>
+          </figure>
+          <p class="spec">12 GB · mid-range card · open models</p>
+          <p>Testing which open models really run well on a mid-range card, and sharing the results. <a href="https://x.com/tkhudson/status/2138463711190741036" target="_blank" rel="noopener noreferrer">A note from the workbench on X</a>.</p>
+        </article>
+
+        <article class="chapter" id="ai-crew">
+          <div class="chapter-head">
+            <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="23" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="23" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 11 L8 20 M16 11 L24 20 M11 23 H21" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            <h3>IV. An AI crew</h3>
+          </div>
+          <figure class="plate">
+            <img src="images/plates/ai-crew.png" alt="Placeholder ink emblem of a small crew of nodes, waiting for an Oldspeak plate." width="720" height="540">
+            <figcaption>Plate VI. Placeholder, waiting for an Oldspeak drawing.</figcaption>
+          </figure>
+          <p>I run a small team of AI agents for research, content drafting, and building, and I approve everything before it goes out.</p>
+        </article>
+      </section>
+
+      <svg class="rule" viewBox="0 0 640 18" aria-hidden="true" focusable="false">
+        <path d="M8 10 C 80 4, 140 15, 210 9 S 340 4, 420 11 S 540 6, 632 10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="320" cy="9" r="2.1" fill="currentColor"/>
+      </svg>
+
+      <section aria-labelledby="next-heading">
+        <h2 id="next-heading">Coming next</h2>
+        <p class="section-kicker">The next chapter</p>
+        <figure class="plate modest">
+          <img src="images/plates/lamp-room.png" alt="Pen-and-ink plate of a person in a lighthouse lamp room, looking out to sea beside a lit lantern." width="385" height="489">
+          <figcaption>Plate VII. Lamp room.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="images/plates/ereader.png" alt="Placeholder ink emblem of an e-reader, waiting for an Oldspeak plate." width="720" height="540">
+          <figcaption>Plate VIII. Placeholder, waiting for an Oldspeak drawing.</figcaption>
+        </figure>
+        <p>A DIY e-reader so I actually own my ebooks, with no lock-in and no forced updates.</p>
+        <p>I'm building everything in public on X and YouTube @tkhudson.</p>
+      </section>
+
+      <svg class="rule" viewBox="0 0 640 18" aria-hidden="true" focusable="false">
+        <path d="M8 10 C 80 4, 140 15, 210 9 S 340 4, 420 11 S 540 6, 632 10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="320" cy="9" r="2.1" fill="currentColor"/>
+      </svg>
+
+      <section aria-labelledby="workbench-heading">
+        <h2 id="workbench-heading">From the workbench</h2>
+        <p class="section-kicker">Public repositories</p>
+        <ul class="workbench">
+          <li>
+            <a class="repo" href="https://github.com/tkhudson/hudson-rag-bot" target="_blank" rel="noopener noreferrer">
+              <h3>hudson-rag-bot</h3>
+              <p>A fully local, private RAG (Retrieval-Augmented Generation) chatbot that keeps your data secure on your machine. No internet required for core functionality.</p>
+            </a>
+          </li>
+          <li>
+            <a class="repo" href="https://github.com/tkhudson/Zero-Trust-IoT-Dashboard" target="_blank" rel="noopener noreferrer">
+              <h3>Zero-Trust-IoT-Dashboard</h3>
+              <p>A complete Zero-Trust IoT security demonstration using Azure's free tier services, showcasing real IoT device simulation, security monitoring, and Infrastructure as Code (IaC) best practices.</p>
+            </a>
+          </li>
+          <li>
+            <a class="repo" href="https://github.com/tkhudson/Script-to-Images-Generator" target="_blank" rel="noopener noreferrer">
+              <h3>Script-to-Images-Generator</h3>
+              <p>Automatically generate images from video scripts using xAI Grok API.</p>
+            </a>
+          </li>
+          <li>
+            <a class="repo" href="https://github.com/tkhudson/AI-Powered-Customer-Support-Chatbot" target="_blank" rel="noopener noreferrer">
+              <h3>AI-Powered-Customer-Support-Chatbot</h3>
+              <p>A fully functional, production-ready AI support chatbot built for IT consulting, cybersecurity, WordPress support, automation helpdesk, and more.</p>
+            </a>
+          </li>
+          <li>
+            <a class="repo" href="https://github.com/tkhudson/Bash-to-Terraform-Deployment" target="_blank" rel="noopener noreferrer">
+              <h3>Bash-to-Terraform-Deployment</h3>
+              <p>Multi-step Infrastructure-as-Code generator for Azure Load Balancer website deployments.</p>
+            </a>
+          </li>
+          <li>
+            <a class="repo" href="https://github.com/tkhudson/The-Construct" target="_blank" rel="noopener noreferrer">
+              <h3>The-Construct</h3>
+              <p>DnD in your pocket - with the integration of AI.</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <svg class="rule" viewBox="0 0 640 18" aria-hidden="true" focusable="false">
+        <path d="M8 10 C 80 4, 140 15, 210 9 S 340 4, 420 11 S 540 6, 632 10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="320" cy="9" r="2.1" fill="currentColor"/>
+      </svg>
+
+      <section aria-labelledby="creds-heading">
+        <h2 id="creds-heading">Credentials &amp; experience</h2>
+        <p class="section-kicker">From the earlier portfolio</p>
+
+        <div class="creds">
+          <article class="cred">
+            <h3>CompTIA Security+</h3>
+            <p class="meta">2025 | Cert Number: COMP001022568724</p>
+            <div class="chips">
+              <span class="chip">Security</span>
+              <span class="chip">Risk Assessment</span>
+              <span class="chip">Compliance</span>
+            </div>
+          </article>
+          <article class="cred">
+            <h3>AZ-900: Microsoft Azure Fundamentals</h3>
+            <p class="meta">2024 | Cert Number: 6CADL4-5730A2</p>
+            <div class="chips">
+              <span class="chip">Azure</span>
+              <span class="chip">Cloud Computing</span>
+              <span class="chip">Microsoft</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <h3>Solutions Engineer | Hudson IT Consulting, LLC</h3>
+            <p class="meta">San Antonio, TX | 2019 – Present</p>
+            <ul>
+              <li>Designed secure IT solutions for 8+ clients using Ubiquiti UDM, Switches, and APs, focusing on network architecture and cloud integration with Azure and AWS</li>
+              <li>Built frontend interfaces with Vue.js, JavaScript, HTML5, and CSS, connecting to APIs for seamless user experiences</li>
+              <li>Managed projects with JIRA and Confluence in Agile workflows, utilizing Git for version control</li>
+              <li>Performed risk assessments and drafted security policies, reducing vulnerabilities by NIST and HIPAA standards</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Azure</span>
+              <span class="chip">AWS</span>
+              <span class="chip">Ubiquiti</span>
+              <span class="chip">Vue.js</span>
+              <span class="chip">JIRA</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <h3>Network Administrator | Global Evangelism, Inc.</h3>
+            <p class="meta">San Antonio, TX | August 2023 - Present</p>
+            <ul>
+              <li>Manages a Windows-based network for 3,000+ users, integrating Microsoft 365 cloud services with Cisco ISE and Cisco Umbrella</li>
+              <li>Implements automated patching and backup strategies using Cisco Firewalls and Cisco IOS, reducing downtime by 25%</li>
+              <li>Monitored and investigated security threats using Cisco XDR, coordinating incident responses</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Microsoft 365</span>
+              <span class="chip">Cisco</span>
+              <span class="chip">Active Directory</span>
+              <span class="chip">NIST SP 800-53</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <h3>Site Reliability Engineer | Microsoft</h3>
+            <p class="meta">Redmond, WA | August 2022 – May 2023</p>
+            <ul>
+              <li>Developed and maintained CI/CD pipelines using Azure DevOps, Jenkins, and Git</li>
+              <li>Implemented Infrastructure as Code (IaC) using Terraform, reducing provisioning time by 50%</li>
+              <li>Utilized Zenoss and Azure Monitor achieving 99.9% uptime by proactively identifying and mitigating risks</li>
+              <li>Supported containerized applications using Docker, optimizing deployment processes within Azure cloud infrastructure</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Azure DevOps</span>
+              <span class="chip">Terraform</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Jenkins</span>
+              <span class="chip">FedRAMP</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <svg class="rule" viewBox="0 0 640 18" aria-hidden="true" focusable="false">
+        <path d="M8 10 C 80 4, 140 15, 210 9 S 340 4, 420 11 S 540 6, 632 10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="320" cy="9" r="2.1" fill="currentColor"/>
+      </svg>
+      <p class="compass" style="justify-content:center">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M16 4.5 L18.2 16 L16 27.5 L13.8 16 Z" fill="currentColor"/>
+        </svg>
+        Built in public
+      </p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://x.com/tkhudson" target="_blank" rel="noopener noreferrer">X @tkhudson</a>
+        <a href="https://www.youtube.com/@tkhudson" target="_blank" rel="noopener noreferrer">YouTube @tkhudson</a>
+        <a href="https://github.com/tkhudson" target="_blank" rel="noopener noreferrer">GitHub tkhudson</a>
+      </nav>
+      <p class="fine">© 2026 Tyler Hudson</p>
+    </footer>
   </div>
-
-  <footer>
-    <div class="footer-content">
-      <div class="footer-text">
-        <p>Let's build something great together!</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/tyler-k-hudson/" target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-        <a href="https://github.com/tkhudson" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 Tyler Hudson • Cloud Engineer & AI Enthusiast</p>
-      </div>
-    </div>
-  </footer>
-
 </body>
 </html>
